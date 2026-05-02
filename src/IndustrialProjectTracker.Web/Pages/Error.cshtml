@@ -1,0 +1,11 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="panel">
+    <h1>Something went wrong</h1>
+    <p>Please return to the dashboard and try again.</p>
+    <a asp-page="/Index" class="primary-action">Go to dashboard</a>
+</section>

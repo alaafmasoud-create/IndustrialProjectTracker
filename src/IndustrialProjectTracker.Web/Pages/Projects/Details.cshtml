@@ -1,0 +1,109 @@
+@page "{id:int}"
+@model IndustrialProjectTracker.Web.Pages.Projects.DetailsModel
+@{
+    ViewData["Title"] = Model.Project.Name;
+}
+
+<div class="project-detail-header">
+    <div>
+        <p class="eyebrow">@Model.Project.Code · @Model.Project.Client</p>
+        <h1>@Model.Project.Name</h1>
+        <p>@Model.Project.Description</p>
+    </div>
+    <div class="detail-actions">
+        <a asp-page="Edit" asp-route-id="@Model.Project.Id" class="primary-action">Edit</a>
+        <a asp-page="Index" class="secondary-link">Back</a>
+    </div>
+</div>
+
+<section class="detail-grid">
+    <div class="detail-card"><span>Status</span><strong>@Model.Project.Status</strong></div>
+    <div class="detail-card"><span>Priority</span><strong>@Model.Project.Priority</strong></div>
+    <div class="detail-card"><span>Project manager</span><strong>@Model.Project.ProjectManager</strong></div>
+    <div class="detail-card"><span>Department</span><strong>@Model.Project.Department</strong></div>
+    <div class="detail-card"><span>Due date</span><strong>@(Model.Project.DueDate?.ToString("yyyy-MM-dd") ?? "Not set")</strong></div>
+    <div class="detail-card"><span>Progress</span><strong>@Model.Project.ProgressPercent()%</strong></div>
+</section>
+
+<section class="two-column">
+    <div class="panel">
+        <div class="panel-header"><h2>Tasks</h2></div>
+        <div class="task-list">
+            @foreach (var task in Model.Project.Tasks)
+            {
+                <div class="task-item">
+                    <div>
+                        <strong>@task.Title</strong>
+                        <p>@task.Owner · Due @(task.DueDate?.ToString("yyyy-MM-dd") ?? "not set")</p>
+                        @if (!string.IsNullOrWhiteSpace(task.Notes))
+                        {
+                            <small>@task.Notes</small>
+                        }
+                    </div>
+                    <form method="post" asp-page-handler="TaskStatus" asp-route-id="@Model.Project.Id" class="inline-form">
+                        <input type="hidden" name="taskId" value="@task.Id" />
+                        <select name="status">
+                            @foreach (var status in Model.TaskStatusOptions)
+                            {
+                                <option value="@status" selected="@(status == task.Status)">@status</option>
+                            }
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </div>
+            }
+        </div>
+
+        <form method="post" asp-page-handler="AddTask" asp-route-id="@Model.Project.Id" class="compact-form">
+            <h3>Add task</h3>
+            <input asp-for="NewTask.Title" placeholder="Task title" required />
+            <input asp-for="NewTask.Owner" placeholder="Owner" />
+            <select asp-for="NewTask.Priority" asp-items="Html.GetEnumSelectList<ProjectPriority>()"></select>
+            <input asp-for="NewTask.DueDate" type="date" />
+            <textarea asp-for="NewTask.Notes" placeholder="Notes" rows="3"></textarea>
+            <button type="submit">Add task</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header"><h2>Milestones & risks</h2></div>
+        <h3>Milestones</h3>
+        <ul class="simple-list">
+            @foreach (var milestone in Model.Project.Milestones)
+            {
+                <li><span>@milestone.Title</span><strong>@milestone.TargetDate.ToString("yyyy-MM-dd")</strong></li>
+            }
+        </ul>
+
+        <h3>Risks</h3>
+        <ul class="simple-list">
+            @foreach (var risk in Model.Project.Risks)
+            {
+                <li>
+                    <span>@risk.Title</span>
+                    <strong>@risk.Level</strong>
+                    <small>@risk.MitigationPlan</small>
+                </li>
+            }
+        </ul>
+
+        <h3>Notes</h3>
+        <div class="note-list">
+            @foreach (var note in Model.Project.Notes)
+            {
+                <div class="note">
+                    <strong>@note.Author</strong>
+                    <span>@note.CreatedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</span>
+                    <p>@note.Body</p>
+                </div>
+            }
+        </div>
+
+        <form method="post" asp-page-handler="AddNote" asp-route-id="@Model.Project.Id" class="compact-form">
+            <h3>Add note</h3>
+            <input asp-for="NewNote.Author" placeholder="Author" />
+            <textarea asp-for="NewNote.Body" placeholder="Write a project note" rows="4" required></textarea>
+            <button type="submit">Add note</button>
+        </form>
+    </div>
+</section>

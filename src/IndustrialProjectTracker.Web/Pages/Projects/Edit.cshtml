@@ -1,0 +1,39 @@
+@page "{id:int}"
+@model IndustrialProjectTracker.Web.Pages.Projects.EditModel
+@{
+    ViewData["Title"] = "Edit project";
+}
+
+<div class="page-title-row">
+    <div>
+        <p class="eyebrow">Edit project</p>
+        <h1>@Model.Project.Name</h1>
+    </div>
+</div>
+
+<form method="post" class="form-panel">
+    <input type="hidden" asp-for="Project.Id" />
+    <input type="hidden" asp-for="Project.CreatedAtUtc" />
+    <div class="form-grid">
+        <label>Project code<input asp-for="Project.Code" required /></label>
+        <label>Project name<input asp-for="Project.Name" required /></label>
+        <label>Client<input asp-for="Project.Client" required /></label>
+        <label>Site<input asp-for="Project.Site" /></label>
+        <label>Project manager<input asp-for="Project.ProjectManager" /></label>
+        <label>Department<input asp-for="Project.Department" /></label>
+        <label>Status
+            <select asp-for="Project.Status" asp-items="Html.GetEnumSelectList<ProjectStatus>()"></select>
+        </label>
+        <label>Priority
+            <select asp-for="Project.Priority" asp-items="Html.GetEnumSelectList<ProjectPriority>()"></select>
+        </label>
+        <label>Start date<input asp-for="Project.StartDate" type="date" /></label>
+        <label>Due date<input asp-for="Project.DueDate" type="date" /></label>
+        <label>Estimated budget<input asp-for="Project.EstimatedBudget" type="number" step="0.01" /></label>
+    </div>
+    <label>Description<textarea asp-for="Project.Description" rows="5"></textarea></label>
+    <div class="form-actions">
+        <button type="submit">Update project</button>
+        <a asp-page="Details" asp-route-id="@Model.Project.Id">Cancel</a>
+    </div>
+</form>

@@ -1,0 +1,64 @@
+@page
+@model IndustrialProjectTracker.Web.Pages.Projects.IndexModel
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<div class="page-title-row">
+    <div>
+        <p class="eyebrow">Projects</p>
+        <h1>Industrial project list</h1>
+    </div>
+    <a asp-page="Create" class="primary-action">New project</a>
+</div>
+
+<form method="get" class="filters">
+    <input asp-for="Search" placeholder="Search by code, client, site or name" />
+    <select asp-for="Status">
+        <option value="">All statuses</option>
+        @foreach (var status in Model.StatusOptions)
+        {
+            <option value="@status">@status</option>
+        }
+    </select>
+    <button type="submit">Filter</button>
+    <a asp-page="Index" class="secondary-link">Reset</a>
+</form>
+
+<section class="table-panel">
+    <table>
+        <thead>
+            <tr>
+                <th>Code</th>
+                <th>Project</th>
+                <th>Client</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Due date</th>
+                <th>Progress</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var project in Model.Projects)
+            {
+                <tr>
+                    <td><span class="code">@project.Code</span></td>
+                    <td>
+                        <strong>@project.Name</strong><br />
+                        <small>@project.Site</small>
+                    </td>
+                    <td>@project.Client</td>
+                    <td><span class="status-pill">@project.Status</span></td>
+                    <td><span class="badge @project.Priority.ToString().ToLower()">@project.Priority</span></td>
+                    <td>@(project.DueDate?.ToString("yyyy-MM-dd") ?? "—")</td>
+                    <td>@project.ProgressPercent()%</td>
+                    <td class="actions">
+                        <a asp-page="Details" asp-route-id="@project.Id">Open</a>
+                        <a asp-page="Edit" asp-route-id="@project.Id">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>

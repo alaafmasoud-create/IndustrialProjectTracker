@@ -1,0 +1,51 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Industrial operations dashboard</p>
+        <h1>Track automation, electrical, and factory projects in one place.</h1>
+        <p class="hero-text">Monitor project status, delayed deliveries, open tasks, risks, milestones and budget estimates with a simple C# web application.</p>
+    </div>
+    <a asp-page="/Projects/Create" class="primary-action">Create project</a>
+</section>
+
+<section class="metrics-grid">
+    <div class="metric-card"><span>Total projects</span><strong>@Model.Metrics.TotalProjects</strong></div>
+    <div class="metric-card"><span>Active</span><strong>@Model.Metrics.ActiveProjects</strong></div>
+    <div class="metric-card danger"><span>Delayed</span><strong>@Model.Metrics.DelayedProjects</strong></div>
+    <div class="metric-card"><span>Open tasks</span><strong>@Model.Metrics.OpenTasks</strong></div>
+    <div class="metric-card"><span>Estimated budget</span><strong>@Model.Metrics.EstimatedBudgetTotal.ToString("C0")</strong></div>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Priority projects</h2>
+        <a asp-page="/Projects/Index">View all</a>
+    </div>
+
+    <div class="project-grid">
+        @foreach (var project in Model.Projects.Take(6))
+        {
+            <article class="project-card">
+                <div class="card-topline">
+                    <span class="code">@project.Code</span>
+                    <span class="badge @project.Priority.ToString().ToLower()">@project.Priority</span>
+                </div>
+                <h3><a asp-page="/Projects/Details" asp-route-id="@project.Id">@project.Name</a></h3>
+                <p>@project.Client · @project.Site</p>
+                <div class="progress-wrap">
+                    <div class="progress-label"><span>Progress</span><strong>@project.ProgressPercent()%</strong></div>
+                    <div class="progress"><span style="width:@project.ProgressPercent()%"></span></div>
+                </div>
+                <div class="card-footer">
+                    <span>Status: @project.Status</span>
+                    <span>Due: @(project.DueDate?.ToString("yyyy-MM-dd") ?? "Not set")</span>
+                </div>
+            </article>
+        }
+    </div>
+</section>
