@@ -60,19 +60,12 @@ IndustrialProjectTracker/
 ├── README.md
 └── LICENSE
 ```
-
+---
+### Requirements
+ .NET SDK 8.0 or newer.
 ---
 
-## Run Locally
-
-### Requirements
-
- .NET SDK 8.0 or newer.
-
-
-
 ## License
-
 MIT License.
 
 ----
