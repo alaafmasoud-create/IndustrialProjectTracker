@@ -4,8 +4,6 @@ A C#/.NET web application for tracking industrial automation, electrical, and fa
 
 The project is designed as a GitHub portfolio project that demonstrates clean C# structure, ASP.NET Core Razor Pages, Entity Framework Core, SQLite persistence, dashboard metrics, project status tracking, task management, milestones, risks, notes, and a small JSON API.
 
-> Built by Alan Masoud
-
 ---
 
 ## Features
@@ -142,3 +140,6 @@ This project helped me practice clean C# structure, ASP.NET Core Razor Pages, En
 ## License
 
 MIT License.
+
+----
+> Built by Alan Masoud
